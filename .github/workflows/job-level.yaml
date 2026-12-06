@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   build:
@@ -21,5 +22,8 @@ jobs:
       cancel-in-progress: false
 
     steps:
-      - name: Deploy
-        run: echo "Deploying application"
+      - name: Start Deployment
+        run: |
+          echo "Deployment started..."
+          sleep 60
+          echo "Deployment completed!"
